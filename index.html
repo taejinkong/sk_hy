@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280" />
+<title>hy 경력채용 · 제조부문 J/D 분석 + 제조혁신 정합도 + 지원서</title>
+<style>
+  :root{
+    --bg:#f6f8fa; --panel:#ffffff; --panel2:#eef1f4; --border:#d0d7de;
+    --text:#1f2328; --muted:#57606a; --accent:#0969da; --accent2:#1a7f37;
+    --warn:#9a6700; --danger:#cf222e; --chip:#eef1f4;
+    --grad:linear-gradient(135deg,#1f6feb 0%,#2da44e 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Malgun Gothic",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.55}
+  .wrap{max-width:1400px;margin:0 auto;padding:24px 20px 90px}
+  header.top{display:flex;flex-direction:column;gap:8px;padding:24px 0 16px;border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:42px;height:42px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff}
+  h1{font-size:21px;font-weight:700;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:13px}
+  .updated{color:var(--muted);font-size:12px}
+  h2.sec{font-size:18px;margin:28px 0 8px;font-weight:700;display:flex;align-items:center;gap:8px}
+  h2.sec::before{content:"";width:4px;height:18px;background:var(--grad);border-radius:3px;display:inline-block}
+  .banner{background:linear-gradient(135deg,#ddf4ff,#dafbe1);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .banner b{color:var(--accent2)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 0}
+  table{width:100%;border-collapse:collapse;font-size:12.4px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;position:sticky;top:0;background:#eef1f4;z-index:2}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#f0f3f6}
+  .tbl-wrap{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:none}
+  td.bu{color:var(--muted);font-size:10.5px;white-space:nowrap}
+  td.job{font-weight:700;white-space:nowrap}
+  td.loc{color:var(--muted);font-size:10.5px;white-space:nowrap}
+  .chip{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
+  .hi{color:#1a7f37;background:#dafbe1;border:1px solid #aceebb}
+  .mid{color:#9a6700;background:#fff8c5;border:1px solid #eac54f}
+  .lo{color:#cf222e;background:#ffebe9;border:1px solid #ffcecb}
+  tr.band td{background:#dafbe1;color:#1a7f37;font-weight:800;font-size:11.5px;letter-spacing:.4px;border-top:2px solid #aceebb}
+  tr.band.b-mid td{background:#fff8c5;color:#9a6700;border-top:2px solid #eac54f}
+  tr.band.b-lo td{background:#ffebe9;color:#cf222e;border-top:2px solid #ffcecb}
+  tr.target td{background:#ddf4ff !important;box-shadow:inset 3px 0 0 var(--accent)}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:900px){.g3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .card h4{font-size:14px;margin-bottom:6px}
+  .card.rank1{border-top:3px solid var(--accent2)}
+  .card.rank2{border-top:3px solid var(--accent)}
+  .card.rank3{border-top:3px solid var(--warn)}
+  ul.clean{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:4px}
+  ul.clean li{padding-left:15px;position:relative;font-size:12.5px}
+  ul.clean li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+  .disclaimer{font-size:12px;color:var(--muted);background:#fff8c5;border:1px solid #eac54f;border-radius:10px;padding:11px 14px;margin-top:12px}
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;text-align:center}
+  .tabs{display:flex;gap:8px;margin:18px 0 4px;flex-wrap:wrap}
+  .tab{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+  .tab:hover{color:var(--text);border-color:var(--accent)}
+  .tab.active{background:var(--grad);color:#fff;border-color:transparent}
+  .view{display:none}
+  .view.active{display:block}
+  .doc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px 24px;margin-top:16px;font-size:14px;line-height:1.75}
+  .doc h3{font-size:16px;margin:0 0 4px}
+  .doc .meta{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+  .doc .count{display:inline-block;background:var(--panel2);border:1px solid var(--border);border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;color:var(--accent);margin-left:6px}
+  .doc h4{font-size:14px;color:var(--accent2);margin:16px 0 4px}
+  .doc p{margin:0 0 10px}
+  .doc .kw{color:var(--accent);font-weight:700}
+  .doc .ph{color:var(--danger);font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">hy</div>
+      <div>
+        <h1>hy 경력채용 · 제조부문 J/D 분석 + 제조혁신 정합도 + 지원서</h1>
+        <div class="sub">첨부 <b>제조부문 J/D</b> 전수 분석 · <b>내 이력 정합도</b> 교차 · 최종 지원처 <b>제조 – 제조혁신</b> · 회사명 <b>hy</b> 마스킹</div>
+      </div>
+    </div>
+    <div class="updated">기준일 2026-07-01 · 공고 hy 경력채용(2026 6/24~7/6) · 3문항 각 1,000자 이내</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-v="analysis">① 제조부문 J/D 분석 · 정합도</button>
+    <button class="tab" data-v="docs">② 자소서 · 경력기술서 · 입사시기</button>
+  </div>
+
+  <!-- ============ 분석 탭 ============ -->
+  <section id="analysis" class="view active">
+  <div class="banner">
+    <b>정렬 기준</b> — 지원자 프로필(<b>디스플레이 제조 16년 + AI/DX 방법론 이해, 반도체 FAB 직접경험 없음</b>) 기준
+    <b>정합도 높은 순</b>. 핵심 논리 = (전공·자격 제약이 낮을수록) × (제조 도메인 전환 가능성) ÷ (순수 AI개발/설계 요건).
+    같은 제조부문이라도 <b>순수 AI개발·SW 요건</b> 직무는 정합도가 급락하고, <b>전공 무관·도메인 전환형</b> 직무일수록 강점이 산다.
+  </div>
+
+  <div class="legend">
+    <span><b>AI개발 요구</b> <span class="chip hi">낮</span><span class="chip mid">중</span><span class="chip lo">높(필수)</span></span>
+    <span><b>전공/자격 제약</b> <span class="chip hi">낮</span><span class="chip mid">중</span><span class="chip lo">높</span></span>
+    <span><b>내 정합도</b> <span class="chip hi">높음</span><span class="chip mid">중</span><span class="chip lo">낮음</span></span>
+  </div>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr>
+      <th>세부직무</th><th>지역·레벨</th><th>하는 일 요약</th><th>필요 역량·경험</th>
+      <th>AI개발<br>요구</th><th>전공/자격<br>제약</th><th>내<br>정합도</th>
+    </tr></thead>
+    <tbody>
+
+      <tr class="band"><td colspan="7">정합도 — 높음 (전공 무관 · 제조 도메인 전환형 · 내 강점이 사는 분야)</td></tr>
+      <tr class="target"><td class="job">제조혁신 ★ 지원</td><td class="loc">이천 · Jr&amp;Expert</td><td>양산 FAB Smart Manufacturing 전략·중장기 로드맵을 실행까지 총괄, Digital Twin·Agentic/Physical AI 도입, Work With AI 프로세스 재설계</td><td><b>전공 무관</b>(이공계·산업공학·기술경영 우대), 제조 DX/AIX 프로젝트 5년+, IT~OT 이해, 리딩</td><td><span class="chip mid">중</span></td><td><span class="chip hi">낮</span></td><td><span class="chip hi">높음</span></td></tr>
+      <tr><td class="job">양산기술</td><td class="loc">청주 · Jr&amp;Expert</td><td>장비 TTTM·PM/BM 고도화·Wafer Loss 개선 → Fab 수율·효율화</td><td>반도체 2년+(Junior 가능), 장비 생산운영·품질, 간단한 자동화 Workflow</td><td><span class="chip hi">낮</span></td><td><span class="chip mid">중</span></td><td><span class="chip mid">중상</span></td></tr>
+
+      <tr class="band b-mid"><td colspan="7">정합도 — 중 (제조 도메인 인접하나 반도체 소자·공정 요건이 갭)</td></tr>
+      <tr><td class="job">Process Integration</td><td class="loc">청주 · Jr&amp;Expert</td><td>NAND 구조불량 개선·Process Window 확보·Inline/WT/PKT 데이터 연계 분석</td><td>메모리 Peri/Cell 개발 3년+, 통계·Spotfire/Python, CD/OCD/THK/OL 계측</td><td><span class="chip mid">중</span></td><td><span class="chip lo">높</span></td><td><span class="chip mid">중</span></td></tr>
+      <tr><td class="job">Diffusion 공정</td><td class="loc">이천 · Expert</td><td>이온주입/RTP/HKMG/MLA 등 DRAM 핵심공정 양산기술 고도화·수율 개선</td><td>DRAM 양산/개발 5년+, MLA/DSA 공정, 장비 BP社 협업, 불량 원인분석</td><td><span class="chip hi">낮</span></td><td><span class="chip lo">높</span></td><td><span class="chip mid">중</span></td></tr>
+
+      <tr class="band b-lo"><td colspan="7">정합도 — 낮음 (순수 AI개발/SW·전용 자격 필수 → 내 프로필과 경쟁 분리)</td></tr>
+      <tr><td class="job">Digital Factory</td><td class="loc">이천 · Jr&amp;Expert</td><td>Diffusion 조직 Agentic AI·Legacy 연계·제조현장 AIX End-to-End 구축</td><td>학사+3년, <b>Python/SQL·LLM Agent·LangGraph·RAG·Fine-tuning</b></td><td><span class="chip lo">높(필수)</span></td><td><span class="chip mid">중</span></td><td><span class="chip lo">낮음</span></td></tr>
+      <tr><td class="job">AI/DT (P&amp;T)</td><td class="loc">이천 · Jr&amp;Expert</td><td>P&amp;T(HBM/PKG/TEST) LLM 기반 AI Agent 개발·RAG·현장 시스템 연동</td><td>AI개발 2년+, <b>LangChain/LangGraph 필수</b>, Transformer·Vector DB</td><td><span class="chip lo">높(필수)</span></td><td><span class="chip mid">중</span></td><td><span class="chip lo">낮음</span></td></tr>
+      <tr><td class="job">Data Science (Etch)</td><td class="loc">이천 · Expert</td><td>Etch Big Data(FDC/Response) 심층분석·예측모델·AI Agent·데이터 거버넌스</td><td><b>데이터/AI 석사+</b>, AI/DS 5년+, Python/SQL, ML/DL 제조 적용, 성과 실적</td><td><span class="chip lo">높(필수)</span></td><td><span class="chip lo">높</span></td><td><span class="chip lo">낮음</span></td></tr>
+      <tr><td class="job">AI/Data Engineering</td><td class="loc">이천 · Jr&amp;Expert</td><td>건설 Project AI 기반 계획설계·자동화 솔루션 기획·구현</td><td>건축/설비/전기/컴공, 딥러닝/ML/생성형 AI, <b>건설 도메인</b></td><td><span class="chip lo">높</span></td><td><span class="chip lo">높</span></td><td><span class="chip lo">낮음</span></td></tr>
+      <tr><td class="job">Application H/W 개발</td><td class="loc">이천 · Jr&amp;Expert</td><td>DRAM Test Infra(실장기/보드) HW 개발·양산 도입 결정</td><td>3년+, x86 시스템·실장기, DDR5/CXL, BIOS/UEFI, SI/PI</td><td><span class="chip hi">낮</span></td><td><span class="chip lo">높</span></td><td><span class="chip lo">낮음</span></td></tr>
+      <tr><td class="job">Application TEST</td><td class="loc">이천 · Jr&amp;Expert</td><td>Memory Module Test Program·시스템 BIOS 개발·테스트 효율화</td><td>3년+, C/C#/Assembly, Intel/AMD/ARM, Firmware/UEFI</td><td><span class="chip hi">낮</span></td><td><span class="chip lo">높</span></td><td><span class="chip lo">낮음</span></td></tr>
+
+    </tbody>
+  </table></div>
+  <div class="disclaimer">첨부 <b>JD_제조.pdf</b>(12p)의 제조부문 세부직무를 전수 반영. AI개발 요구·전공 제약·정합도는 <b>공개 J/D + 지원자 프로필 기반 정성 추정</b>이며 실제 TO·경쟁은 비공개. Digital Factory·AI/DT·Data Science는 LangChain/LangGraph·석사 등 <u>순수 AI개발 요건</u>이라 디스플레이 공정 출신과 경쟁이 분리된다.</div>
+
+  <h2 class="sec">🎯 한눈 결론</h2>
+  <div class="grid g3">
+    <div class="card rank1"><h4>1위 · 제조혁신 (최종 지원)</h4>
+      <ul class="clean">
+        <li><b>전공 무관 + 제조 도메인 + 전략/기획</b> → 디스플레이 16년 + AI 방법론 조합에 최적</li>
+        <li>순수 개발직 아님 → FAB 코딩 요건 벽 없음</li>
+        <li>"현장을 아는 DX/AIX 기획·실행"으로 정면 정합</li>
+      </ul></div>
+    <div class="card rank2"><h4>2위 · 양산기술 (차선)</h4>
+      <ul class="clean">
+        <li>장비/공정 불량 분석·개선 = 내 불량분석 경험과 인접</li>
+        <li>Junior 가능·간단한 자동화 Workflow 요구 → 진입 여지</li>
+        <li>단, 반도체 장비 도메인 학습 필요</li>
+      </ul></div>
+    <div class="card rank3"><h4>피해야 할 함정</h4>
+      <ul class="clean">
+        <li><b>Digital Factory·AI/DT·Data Science</b>: LangChain/LangGraph·석사 <b>필수</b> → 학습·정리 수준으론 불리</li>
+        <li>AI를 앞세워 순수 개발직에 지원하면 경쟁 열위</li>
+        <li>AI는 <b>보조 강점</b>으로만 배치</li>
+      </ul></div>
+  </div>
+
+  <!-- ============ 정합도 심층 ============ -->
+  <h2 class="sec">🔎 내 이력 교차 — 제조혁신 JD 정합도 심층 분석</h2>
+  <div class="banner">
+    ⚠ 여기부터는 <b>위 표에 더해 지원자 이력을 반영</b>한다. <b>핵심: 순수 IT 개발자가 아니라, 디스플레이 제조 현장의 개발 Run·평가·불량·공정 문제를 직접 겪은 엔지니어</b> → 제조혁신이 요구하는 "현장 Pain Point를 DX/AIX 과제로 전환·리딩"에 <b>도메인 정합</b>한다.
+    <div style="margin-top:8px;color:var(--muted);font-size:12px">이력 요약 — 광운대 전자물리·전자학 복수전공 · 삼성디스플레이 <b style="color:var(--text)">16년(과장 8년차)</b> · <b style="color:var(--text)">Micro LED·LEDoS·OLEDoS 개발 Run</b> · W2W/D2W·Cu-Cu Hybrid Bonding·TSV·CMP·Overlay·Warpage·Void 복합공정 분석 · Python/MATLAB/Minitab · 특허 55건 · 삼성 사내논문 장려상</div>
+  </div>
+
+  <h2 class="sec" style="font-size:15px;margin-top:20px">① JD 요구 ↔ 내 경험 매핑</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>제조혁신 JD 요구</th><th>내 경험</th><th>정합도</th></tr></thead>
+    <tbody>
+      <tr><td class="job">제조 DX/AIX 프로젝트 기획·수행 5년+ (반도체/디스플레이 등 제조업)</td><td>삼성디스플레이 <b>16년</b> 개발 Run 운영·공정/재료 평가·불량 개선 프로젝트 다수 수행</td><td><span class="chip hi">매우 높음</span></td></tr>
+      <tr><td class="job">전문지식 분야 무관(이공계·산업공학·기술경영 우대)</td><td>전자물리·전자학 <b>복수전공</b>, 이공계 + 제조 현장 실무</td><td><span class="chip hi">높음</span></td></tr>
+      <tr><td class="job">IT(자동화·AI/ML)부터 OT(공정·장비)까지 넓은 이해</td><td>OT: 공정·재료·장비·평가·신뢰성 직접 경험 / IT: Python·MES/설비 데이터 분석·자동화 방법론</td><td><span class="chip hi">높음</span></td></tr>
+      <tr><td class="job">다양한 이해관계자 소통·프로젝트 리딩</td><td>장비·공정·평가·품질·분석 <b>유관부서 협업</b> 및 개발 Run 리딩 경험</td><td><span class="chip hi">높음</span></td></tr>
+      <tr><td class="job">선도기술(Digital Twin/AI/ML/IoT/빅데이터) 높은 이해도</td><td>Python/MATLAB/Minitab 데이터 분석 + AI/Python Workflow 방법론 <b>학습·정리</b></td><td><span class="chip mid">중상</span></td></tr>
+      <tr><td class="job">선도기술 <b>제조현장 구현 사례</b> 경험 (관련 프로젝트 우대)</td><td>AI는 학습·정리·실험 단계 — <b>양산 현장 구현 실적은 갭</b> (도메인 이해·실행력으로 보완)</td><td><span class="chip mid">중 (유일한 갭)</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="sec" style="font-size:15px;margin-top:20px">② 강점 · 갭 · 보완 전략</h2>
+  <div class="grid g3">
+    <div class="card rank1"><h4 style="color:var(--accent2)">강점 (직접 경험)</h4>
+      <ul class="clean">
+        <li>디스플레이 제조 <b>16년</b> · 개발 Run 운영</li>
+        <li>공정·재료·특성·신뢰성·불량 <b>통합 데이터 분석</b></li>
+        <li>Micro LED·LEDoS <b>복합 공정 이슈</b> 해결</li>
+        <li>Python/MATLAB/Minitab + AI/Python Workflow 관점</li>
+        <li>특허 55건 · 삼성 사내논문 장려상</li>
+      </ul></div>
+    <div class="card rank3"><h4 style="color:var(--warn)">갭 (1가지로 축소)</h4>
+      <ul class="clean">
+        <li>반도체 FAB <b>직접 운영·구현 실적</b> 부재</li>
+        <li>AI/DX는 학습·정리 단계(양산 적용 실적 X)</li>
+        <li>(제조 도메인·데이터 분석 자체는 직접 경험)</li>
+      </ul></div>
+    <div class="card rank2"><h4 style="color:var(--accent)">갭 보완 전략</h4>
+      <ul class="clean">
+        <li>디스플레이도 <b>장비·공정·재료·평가·품질 결합 고도 제조</b>임을 강조 → 반도체와 동일 언어</li>
+        <li>제조혁신은 <b>전략/기획·실행 총괄</b> → 구현 코딩보다 도메인+리딩이 핵심</li>
+        <li>FAB 운영 지식은 <b>빠른 현장 학습</b>으로 조기 보완 명시</li>
+      </ul></div>
+  </div>
+
+  <div class="banner" style="margin-top:14px">
+    <b style="color:var(--accent2)">최종 포지셔닝 한 문장</b><br>
+    <span style="color:var(--text)">"차세대 디스플레이 개발·평가·불량분석 경험과 AI 기반 엔지니어링 혁신 역량을 결합해, 제조 현장의 Pain Point를 DX/AIX·Smart Manufacturing 과제로 전환·리딩할 수 있는 제조혁신형 엔지니어."</span>
+  </div>
+  </section>
+
+  <!-- ============ 자소서 탭 ============ -->
+  <section id="docs" class="view">
+    <div class="banner">📝 <b>제조 – 제조혁신</b> 지원 서류 (3문항 · 각 <b>1,000자 이내</b>, 공백 포함) · 세부직무 <b>해당없음</b> · <span style="color:var(--danger);font-weight:700">[ ]</span> 는 실제 수치를 넣을 자리(허위기재 방지)</div>
+
+    <div class="doc">
+      <h3>1. 자기소개서 — 지원동기 및 향후 계획, 전 직장 퇴사 동기 <span class="count">839자 / 1,000자</span></h3>
+      <div class="meta">반영: ①실행까지 총괄 ②"단순 자동화를 넘어 DX/AIX" ③Work With AI ④Global No.1 비전 ⑤퇴사동기 → 역할 확장으로 긍정 프레이밍</div>
+      <p>저는 삼성디스플레이에서 약 16년간 LCD 배향막, 고해상도 LCD, QD-LCD, Nano LED, Micro LED, LEDoS/OLEDoS 개발 Run을 총괄하며 공정·재료 평가, 신뢰성, 광·전기 특성, 불량 분석, 열·광학 해석까지 제조 현장의 기술 이슈를 데이터로 구조화하고 개선을 이끌어 왔습니다. 특히 Micro LED·LEDoS에서는 W2W/D2W 및 Cu-Cu Hybrid Bonding, TSV, CMP, Overlay, Warpage, Void 등 복합 공정 이슈를 다루며 공정·재료·특성·신뢰성 간 연관성을 분석했습니다.</p>
+      <p><span class="kw">hy 제조혁신</span>은 양산 FAB의 Smart Manufacturing 전략과 중장기 로드맵을 실행까지 총괄하고, 단순 자동화를 넘어 DX/AIX 체계를 선제 구축하며 Digital Twin·Agentic/Physical AI를 현장에 도입하는 직무로 이해했습니다. 저는 현장의 Pain Point를 기술적으로 이해하고 이를 DX/AIX 과제로 전환·리딩할 수 있다는 점에서 이 직무에 적합하다고 판단했습니다.</p>
+      <p>이직을 결심한 이유는 개별 소자·공정 개발을 넘어 제조 시스템 전체를 혁신하는 영역으로 역할을 확장하고 싶기 때문입니다. 그동안 반복되는 평가·분석·보고 업무를 AI/Python 기반 Workflow로 전환하는 방법을 학습·정리하며, 제 강점이 '현장을 아는 DX/AIX 기획·실행'에 있음을 확인했습니다. 입사 후에는 반도체 FAB 운영 체계를 빠르게 학습해 현장 도메인 이해와 <span class="kw">Work With AI</span> 관점의 프로세스 재설계 역량을 결합하고, Global No.1 생산효율과 수율·품질 경쟁력 확보에 기여하는 제조혁신 엔지니어로 성장하겠습니다.</p>
+    </div>
+
+    <div class="doc">
+      <h3>2. 경력기술서 <span class="count">872자 / 1,000자</span></h3>
+      <div class="meta">회사 실무 70% · AI/DX 30% 비율 · <span class="ph">[ ]</span> 정량 성과를 실제 수치로 채우면 설득력 상승</div>
+
+      <h4>■ 디스플레이 소자·공정 개발 16년</h4>
+      <p>삼성디스플레이에서 LCD 배향막, 고해상도 LCD, QD-LCD, Nano LED, Micro LED, OLED/LED on Silicon 개발을 수행했습니다. 개발 Run 진행, 공정·재료 평가, 고온·저온·고온다습 신뢰성, Ball Drop·ESD 기구/전기 신뢰성, 휘도·색좌표 광특성, I-V·EQE·I-V-L 전기특성, 잔상 평가, 불량 분석, 열·광학 해석을 담당했습니다.</p>
+
+      <h4>■ 복합 공정 이슈 분석</h4>
+      <p>Micro LED·LEDoS 개발에서 W2W/D2W Bonding, Cu-Cu Hybrid Bonding, TSV, CMP, Backgrinding, Temporary Carrier Bonding, Alignment/Overlay, Warpage, Void, 계면 신뢰성 등 복합 공정 이슈를 다뤘습니다. 평가 데이터를 기반으로 불량을 공정성·재료성·구조성·구동성으로 분류하고, 공정 조건·재료 특성·구조 설계·광/전기 특성·신뢰성 결과 간 상관관계를 분석해 개선 방향을 도출했습니다. <span class="ph">[대표 개선 성과: 수율/불량률 ○○% 개선 등 수치 삽입]</span></p>
+
+      <h4>■ 제조 DX/AIX 역량</h4>
+      <p>Python, MATLAB, Minitab, CAD, 열·광학 해석 기반 데이터 분석에 더해 엔지니어 업무에 AI를 적용하는 방법론을 정리·실험했습니다. MES 데이터 병합·요약, 설비 데이터 정제, 수율/웨이퍼 맵 시각화, 설비 이상징후 감지, 공정 상관관계 분석, 불량 Pareto·트렌드 자동 분석, 기술 문서 요약, 보고서 자동 생성, 공정 파라미터 최적화, 공정 대시보드 구축 등 현장의 반복·분석·보고 업무를 AI/Python Workflow로 전환하는 관점을 확보했습니다.</p>
+
+      <h4>■ 성과</h4>
+      <p>특허 55건 출원·등록, 삼성 사내논문 장려상(Micro LED Dual View Display).</p>
+    </div>
+
+    <div class="doc">
+      <h3>3. 입사 가능 시기 및 기타사항 <span class="count">708자 / 1,000자</span></h3>
+      <div class="meta">반영: 이천 근무 명시 · FAB 경험 갭을 "IT~OT 이해 + 도메인 응용력"으로 방어</div>
+
+      <h4>■ 입사 가능 시기</h4>
+      <p>현재 재직 중이며, 최종 합격 및 처우 협의 완료 후 인수인계 일정을 고려해 조율하고자 합니다. 통상적인 인수인계 기간을 감안하면 최종 합격 통보 후 약 4~6주 내 입사가 가능합니다. 이천 근무에 결격 사유가 없으며, 해외 출장·근무도 가능합니다.</p>
+
+      <h4>■ 제조혁신 적합성</h4>
+      <p>제조혁신 직무에는 순수 IT 개발자보다, 제조 현장의 실제 문제를 이해하고 이를 데이터·자동화·AI 과제로 전환·리딩할 수 있는 도메인 엔지니어가 필요하다고 생각합니다. 저는 개발 Run에서 발생하는 평가 데이터 정리, 불량 원인 가설 도출, 기술 보고서 구조화, 공정 조건 비교 같은 반복 업무를 AI/Python Workflow로 개선하는 방법을 학습·정리해 왔고, 이를 <span class="kw">Work With AI</span> 기반의 프로세스 재설계와 DX/AIX 과제 기획·실행 역량으로 확장하고자 합니다.</p>
+
+      <h4>■ FAB 경험 보완</h4>
+      <p>반도체 FAB 직접 경험은 없으나, 디스플레이 역시 장비·공정·재료·평가·품질이 결합된 고도 제조 산업으로, IT부터 OT까지의 이해와 유관부서 협업·데이터 기반 문제 해결 경험은 반도체 제조혁신 업무와 직접 연결됩니다. 부족한 FAB 운영 지식은 빠른 현장 학습과 도메인 응용력으로 조기에 보완하겠습니다.</p>
+
+      <h4>■ 기타</h4>
+      <p>OPIc IM으로 영어 회의·기술 커뮤니케이션이 가능하며, Python·MATLAB·Minitab·CAD·열해석·광학해석 활용 경험을 보유하고 있습니다.</p>
+    </div>
+  </section>
+
+  <footer>hy 제조부문 J/D 통합 분석 + 제조혁신 정합도 교차 + 지원서 초안(제조혁신) · JD_제조.pdf 전수 반영 · 회사명 마스킹(hy) · 정성 추정(비공식) · 2026-07-01</footer>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.v).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>
